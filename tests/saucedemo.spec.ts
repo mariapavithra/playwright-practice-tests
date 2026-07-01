@@ -11,4 +11,16 @@ test.describe('SauceDemo Tests', () => {
         await expect(loggedInPage).toHaveURL('https://www.saucedemo.com/inventory.html');
         await expect(loggedInPage.locator('.inventory_list')).toBeVisible();
     });
+
+    test('Login with invalid credentials shows an error message', async ({page}) => {
+        await page.goto('https://www.saucedemo.com/');
+        await page.fill('#user-name', 'invalid_user');
+        await page.fill('#password', 'wrong_password');
+        await page.click('#login-button');
+
+        await expect(page).toHaveURL('https://www.saucedemo.com/');
+        await expect(page.locator('[data-test="error"]')).toHaveText(
+            'Epic sadface: Username and password do not match any user in this service'
+        );
+    });
 });
